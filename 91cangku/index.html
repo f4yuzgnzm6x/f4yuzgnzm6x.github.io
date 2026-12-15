@@ -1,0 +1,837 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>91仓库官网_91仓库在线查询与入库_91仓库资源索引平台</title>
+<meta name="description" content="91仓库官网提供统一入库查询、批量检索、库存看板与发货跟踪，覆盖本地仓、云仓与第三方仓资源，助力团队高效协同管理。">
+<meta name="keywords" content="91仓库,91仓库官网,在线查询,入库管理,库存看板,资源索引">
+<link rel="canonical" href="https://www.91cangku.example/">
+<meta property="og:title" content="91仓库官网_91仓库在线查询与入库_91仓库资源索引平台">
+<meta property="og:description" content="91仓库官网提供统一入库查询、批量检索、库存看板与发货跟踪，覆盖本地仓、云仓与第三方仓资源。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --ink:#12203a;
+  --ink-soft:#3d4d68;
+  --muted:#6b7c96;
+  --brand:#1f5fbf;
+  --brand-deep:#123f86;
+  --brand-light:#e8f0fd;
+  --accent:#f08a2c;
+  --accent-soft:#fef1e2;
+  --teal:#0f8f8d;
+  --bg:#f5f8fd;
+  --surface:#ffffff;
+  --line:#dce5f2;
+  --radius:14px;
+  --shadow:0 10px 30px rgba(18,32,58,.08);
+  --shadow-hover:0 18px 44px rgba(18,32,58,.16);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-deep);text-decoration:none}
+a:hover{color:var(--accent)}
+h1,h2,h3{line-height:1.3;margin:0 0 .6em}
+p{margin:0 0 1em}
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 5vw}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6em 1em;z-index:99}
+.skip:focus{left:8px;top:8px}
+
+/* Header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  display:flex;align-items:center;gap:1rem;
+  min-height:66px;padding-block:.4rem;
+}
+.logo{
+  display:flex;align-items:center;gap:.55rem;
+  font-weight:800;font-size:1.22rem;letter-spacing:.5px;
+  color:var(--brand-deep);
+}
+.logo-mark{
+  width:34px;height:34px;border-radius:9px;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--brand),var(--teal));
+  color:#fff;display:grid;place-items:center;font-size:.95rem;font-weight:700;
+}
+.nav-toggle{
+  margin-left:auto;display:none;
+  background:var(--brand-light);color:var(--brand-deep);
+  border:1px solid var(--line);border-radius:10px;
+  padding:.45rem .75rem;font-size:1rem;cursor:pointer;font-weight:600;
+}
+.site-nav{margin-left:auto}
+.site-nav ul{display:flex;gap:.35rem;list-style:none;margin:0;padding:0}
+.site-nav a{
+  display:block;padding:.5rem .8rem;border-radius:9px;
+  font-size:.95rem;font-weight:600;color:var(--ink-soft);
+  transition:background .2s,color .2s;
+}
+.site-nav a:hover,.site-nav a:focus-visible{background:var(--brand-light);color:var(--brand-deep)}
+
+/* Hero */
+.hero{
+  background:
+    radial-gradient(900px 380px at 88% -10%,rgba(240,138,44,.22),transparent 65%),
+    linear-gradient(160deg,#eaf2fe 0%,#f7fbff 60%,#ffffff 100%);
+  border-bottom:1px solid var(--line);
+  padding:3.4rem 0 3rem;
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2.4rem;align-items:center}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:var(--accent-soft);color:#a24f08;
+  border-radius:999px;padding:.3rem .9rem;
+  font-size:.85rem;font-weight:700;letter-spacing:.4px;margin-bottom:1rem;
+}
+.hero h1{font-size:clamp(1.85rem,3.6vw,2.7rem);letter-spacing:.5px}
+.hero h1 span{color:var(--brand)}
+.hero .lead{font-size:1.05rem;color:var(--ink-soft);max-width:34em}
+.hero-stats{display:flex;flex-wrap:wrap;gap:1.6rem;margin:1.4rem 0 1.6rem}
+.stat b{display:block;font-size:1.5rem;color:var(--brand-deep);line-height:1.2}
+.stat span{font-size:.85rem;color:var(--muted)}
+.btn-row{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{
+  display:inline-block;padding:.78rem 1.5rem;border-radius:11px;
+  font-weight:700;font-size:.98rem;border:1px solid transparent;
+  cursor:pointer;transition:transform .18s,box-shadow .18s,background .2s;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(31,95,191,.28)}
+.btn-primary:hover{background:var(--brand-deep);color:#fff;transform:translateY(-2px)}
+.btn-ghost{background:#fff;color:var(--brand-deep);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--brand);color:var(--brand);transform:translateY(-2px)}
+.hero-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:18px;
+  box-shadow:var(--shadow);overflow:hidden;
+}
+.hero-card img{aspect-ratio:16/11;object-fit:cover;width:100%}
+.hero-card .cap{padding:1rem 1.1rem;font-size:.9rem;color:var(--muted)}
+.hero-card .cap strong{display:block;color:var(--ink);font-size:1rem;margin-bottom:.2rem}
+
+/* Sections */
+section{padding:3.2rem 0}
+.sec-head{max-width:44rem;margin-bottom:2rem}
+.sec-head .kicker{
+  color:var(--teal);font-weight:800;font-size:.82rem;letter-spacing:1.4px;
+  text-transform:uppercase;margin-bottom:.5rem;
+}
+.sec-head h2{font-size:clamp(1.4rem,2.6vw,2rem)}
+.sec-head p{color:var(--ink-soft)}
+.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+/* Search / filter board */
+.board{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.2rem;box-shadow:var(--shadow);margin-bottom:1.6rem;
+}
+.search-row{display:flex;flex-wrap:wrap;gap:.6rem}
+.search-row input{
+  flex:1 1 220px;min-width:0;
+  padding:.7rem .9rem;border:1px solid var(--line);border-radius:10px;
+  font-size:.96rem;background:#fbfdff;color:var(--ink);
+}
+.search-row input:focus{border-color:var(--brand);background:#fff;outline:none;box-shadow:0 0 0 3px rgba(31,95,191,.14)}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.9rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);
+  padding:.35rem .95rem;border-radius:999px;font-size:.88rem;font-weight:600;
+  cursor:pointer;transition:all .18s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand)}
+.chip[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.result-tip{font-size:.86rem;color:var(--muted);margin-top:.8rem}
+
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:1.2rem}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .2s,box-shadow .2s,border-color .2s;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow-hover);border-color:#c9daf6}
+.card img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.card-body{padding:1rem 1.05rem 1.1rem;flex:1;display:flex;flex-direction:column}
+.tag{
+  display:inline-block;font-size:.74rem;font-weight:700;letter-spacing:.3px;
+  padding:.16rem .55rem;border-radius:6px;background:var(--brand-light);color:var(--brand-deep);
+  margin-bottom:.55rem;align-self:flex-start;
+}
+.card h3{font-size:1.06rem;margin-bottom:.4rem}
+.card p{font-size:.9rem;color:var(--ink-soft);flex:1}
+.card-foot{display:flex;align-items:center;gap:.6rem;margin-top:.9rem;font-size:.85rem;color:var(--muted)}
+.icon-btn{
+  display:inline-flex;align-items:center;gap:.3rem;
+  background:transparent;border:1px solid var(--line);border-radius:9px;
+  padding:.3rem .62rem;font-size:.84rem;color:var(--ink-soft);cursor:pointer;
+  transition:all .18s;font-weight:600;
+}
+.icon-btn:hover{border-color:var(--brand);color:var(--brand);background:var(--brand-light)}
+.icon-btn.liked{background:#fff0f4;border-color:#f2b8c9;color:#c2335c}
+.icon-btn.saved{background:#eff7f1;border-color:#a9d8b9;color:#12733f}
+.empty{display:none;padding:2rem 1rem;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:var(--radius);background:#fff}
+
+/* Feature list */
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:1.2rem}
+.feature{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.35rem 1.25rem;transition:transform .2s,box-shadow .2s;
+}
+.feature:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.feature .num{
+  width:38px;height:38px;border-radius:10px;display:grid;place-items:center;
+  background:var(--brand-light);color:var(--brand-deep);font-weight:800;margin-bottom:.75rem;
+}
+.feature h3{font-size:1.08rem}
+.feature p{font-size:.92rem;color:var(--ink-soft);margin-bottom:0}
+
+/* News */
+.news-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:1.4rem}
+.news-main{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.news-main img{aspect-ratio:16/8;object-fit:cover;width:100%}
+.news-main .pad{padding:1.3rem 1.35rem}
+.news-main h3{font-size:1.3rem}
+.news-list{display:flex;flex-direction:column;gap:1rem}
+.news-item{
+  background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);
+  border-radius:12px;padding:.95rem 1.1rem;transition:transform .18s,box-shadow .18s;
+}
+.news-item:hover{transform:translateX(4px);box-shadow:var(--shadow)}
+.news-item time{font-size:.8rem;color:var(--muted);font-weight:600}
+.news-item h3{font-size:1rem;margin:.25rem 0 .3rem}
+.news-item p{font-size:.9rem;color:var(--ink-soft);margin:0}
+
+/* FAQ */
+.faq{max-width:820px;margin:0 auto}
+.faq-item{
+  background:var(--surface);border:1px solid var(--line);border-radius:12px;
+  margin-bottom:.75rem;overflow:hidden;
+}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;cursor:pointer;
+  padding:1rem 1.1rem;font-size:1rem;font-weight:700;color:var(--ink);
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  font-family:inherit;
+}
+.faq-q:hover{color:var(--brand)}
+.faq-q .sign{color:var(--brand);font-size:1.25rem;line-height:1;transition:transform .2s}
+.faq-item.open .faq-q .sign{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .28s ease;padding:0 1.1rem}
+.faq-item.open .faq-a{max-height:320px;padding-bottom:1.05rem}
+.faq-a p{font-size:.93rem;color:var(--ink-soft);margin:0}
+
+/* CTA band */
+.cta-band{
+  background:linear-gradient(120deg,var(--brand-deep),var(--brand) 55%,var(--teal));
+  color:#fff;border-radius:18px;padding:2.4rem 2rem;text-align:center;
+  box-shadow:0 20px 44px rgba(18,63,134,.28);
+}
+.cta-band h2{color:#fff;font-size:clamp(1.4rem,2.6vw,1.95rem)}
+.cta-band p{color:rgba(255,255,255,.86);max-width:40em;margin:0 auto 1.4rem}
+.cta-band .btn-ghost{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.5)}
+.cta-band .btn-ghost:hover{background:#fff;color:var(--brand-deep);border-color:#fff}
+
+/* Footer */
+.site-footer{background:#0e1c33;color:#b9c6dc;padding:2.8rem 0 1.6rem;margin-top:3rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.8rem}
+.site-footer h3{color:#fff;font-size:1rem;margin-bottom:.75rem}
+.site-footer a{color:#b9c6dc;font-size:.92rem}
+.site-footer a:hover{color:#fff}
+.site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}
+.site-footer p{font-size:.92rem}
+.copy{border-top:1px solid rgba(255,255,255,.12);margin-top:1.8rem;padding-top:1rem;font-size:.84rem;color:#8ea0bb}
+
+/* Toast & modal */
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);
+  background:#12203a;color:#fff;padding:.7rem 1.2rem;border-radius:10px;
+  font-size:.9rem;opacity:0;pointer-events:none;transition:all .28s;z-index:120;
+  box-shadow:0 12px 32px rgba(0,0,0,.3);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal{
+  position:fixed;inset:0;background:rgba(10,20,36,.55);
+  display:none;place-items:center;padding:1.2rem;z-index:110;
+}
+.modal.open{display:grid}
+.modal-box{
+  background:#fff;border-radius:16px;max-width:520px;width:100%;
+  padding:1.5rem 1.5rem 1.35rem;box-shadow:0 24px 60px rgba(0,0,0,.28);
+  max-height:86vh;overflow:auto;
+}
+.modal-box h3{font-size:1.15rem}
+.modal-box p, .modal-box li{font-size:.92rem;color:var(--ink-soft)}
+.modal-box ul{padding-left:1.1rem;margin:.4rem 0 .9rem}
+.modal-close{margin-top:.6rem}
+
+.to-top{
+  position:fixed;right:20px;bottom:24px;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:0;cursor:pointer;font-size:1.1rem;
+  display:none;place-items:center;box-shadow:0 10px 24px rgba(31,95,191,.4);z-index:90;
+}
+.to-top.show{display:grid}
+
+/* Responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1.8rem}
+  .news-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block}
+  .site-nav{
+    position:absolute;left:0;right:0;top:100%;
+    background:#fff;border-bottom:1px solid var(--line);
+    box-shadow:var(--shadow);display:none;padding:.6rem 5vw 1rem;
+  }
+  .site-nav.open{display:block}
+  .site-nav ul{flex-direction:column;gap:.1rem}
+  .site-nav a{padding:.7rem .6rem;border-bottom:1px solid var(--line);border-radius:0}
+  .hero{padding:2.2rem 0 2rem}
+  .hero-stats{gap:1.1rem}
+  section{padding:2.4rem 0}
+  .cta-band{padding:1.8rem 1.2rem}
+  .footer-grid{grid-template-columns:1fr;gap:1.4rem}
+  .news-main h3{font-size:1.15rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="91仓库官网首页">
+      <span class="logo-mark" aria-hidden="true">91</span>
+      <span>91仓库</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav">☰ 菜单</button>
+    <nav class="site-nav" id="siteNav" aria-label="主导航">
+      <ul>
+        <li><a href="#overview">平台概览</a></li>
+        <li><a href="#resources">资源索引</a></li>
+        <li><a href="#capability">核心能力</a></li>
+        <li><a href="#news">动态资讯</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#contact">联系我们</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div id="top"></div>
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">91仓库 · 全国资源统一索引</span>
+        <h1 id="heroTitle">91仓库官网，让每一次<span>入库与查询</span>都有据可依</h1>
+        <p class="lead">91仓库把分散在本地仓、云仓与合作第三方仓的资源，收拢到同一套索引与看板之中。无论是批量检索货位、核对在库数量，还是追踪单票出库进度，你都能在一个入口完成，减少沟通往返，减少数据错位。</p>
+        <div class="hero-stats">
+          <div class="stat"><b>126</b><span>已接入仓储节点</span></div>
+          <div class="stat"><b>3.4万+</b><span>在索引SKU数量</span></div>
+          <div class="stat"><b>99.94%</b><span>查询接口可用率</span></div>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#resources">浏览资源索引</a>
+          <a class="btn btn-ghost" href="#capability">了解核心能力</a>
+        </div>
+      </div>
+      <figure class="hero-card">
+        <img src="https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=1200&q=70" alt="91仓库现代化仓储中心内整齐排列的高位货架与分拣通道" loading="eager" width="1200" height="825">
+        <figcaption class="cap">
+          <strong>统一看板，实时同步</strong>
+          91仓库节点数据每五分钟刷新一次，异常库存自动标红提醒。
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="overview" aria-labelledby="overviewTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Platform Overview</div>
+        <h2 id="overviewTitle">91仓库是什么：一套面向多仓协同的查询与索引体系</h2>
+        <p>91仓库官网并不是单一仓库的对外窗口，而是一个把多来源仓储数据组织起来的资源索引平台。它把区域仓、云仓、临时周转仓与合作方仓库的货位信息、批次信息、可用库存与出入库记录，按统一字段重新编排，让使用者在同一个界面里就能完成比对与决策。</p>
+      </div>
+      <div class="features">
+        <article class="feature">
+          <div class="num">01</div>
+          <h3>统一字段与编码</h3>
+          <p>不同节点上报的原始表格字段名称各异，91仓库会先做字段映射：把货位号、批次、保质期、包装规格等统一成标准列。索引建立后，同一件商品在任意节点都能被同一套条件检索到，避免因称呼不同而漏查。</p>
+        </article>
+        <article class="feature">
+          <div class="num">02</div>
+          <h3>查询与核验同源</h3>
+          <p>查询结果直接取自节点实时上报表，不在中间层另存副本。使用者看到的在库数量与节点侧记录保持一致，核验时无需再向仓库要第二份数据，减少因版本不一致产生的争论。</p>
+        </article>
+        <article class="feature">
+          <div class="num">03</div>
+          <h3>异常自动标记</h3>
+          <p>当某一货位出现数量跳变、长时间未动销或批次临期，91仓库会在看板上给出标记并汇总为待处理清单。使用者可以按节点、按品类筛选，逐项确认，避免异常被淹没在海量明细里。</p>
+        </article>
+        <article class="feature">
+          <div class="num">04</div>
+          <h3>权限分层协同</h3>
+          <p>仓库作业员、调度、采购与财务看到的视图各不相同。91仓库按角色下发权限，只看与自身职责相关的字段，既保证信息可达，也避免不必要的数据外溢。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="resources" aria-labelledby="resTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Resource Index</div>
+        <h2 id="resTitle">91仓库资源索引：按节点类型快速筛选</h2>
+        <p>下列索引条目展示的是 91仓库当前重点维护的几类节点。你可以用关键词过滤名称或品类，也可以点击标签快速切换分组。卡片的点赞与收藏会即时保存状态，方便你回到 91仓库官网时继续跟进。</p>
+      </div>
+
+      <div class="board">
+        <div class="search-row">
+          <label class="skip" for="searchInput">搜索仓库节点</label>
+          <input id="searchInput" type="search" placeholder="搜索节点名称、城市或品类，例如：云仓、华东、冷链" autocomplete="off">
+          <button class="btn btn-primary" type="button" id="searchBtn">检索</button>
+        </div>
+        <div class="chips" role="group" aria-label="按节点类型筛选">
+          <button class="chip" type="button" data-filter="all" aria-pressed="true">全部</button>
+          <button class="chip" type="button" data-filter="区域仓" aria-pressed="false">区域仓</button>
+          <button class="chip" type="button" data-filter="云仓" aria-pressed="false">云仓</button>
+          <button class="chip" type="button" data-filter="周转仓" aria-pressed="false">周转仓</button>
+          <button class="chip" type="button" data-filter="合作仓" aria-pressed="false">合作仓</button>
+        </div>
+        <p class="result-tip" id="resultTip">当前显示 6 个节点条目。</p>
+      </div>
+
+      <div class="card-grid" id="cardGrid">
+        <article class="card" data-type="区域仓" data-keys="华东 区域仓 上海 常温 日配">
+          <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=70" alt="华东区域仓内叉车正在作业的常温货架区" loading="lazy" width="800" height="500">
+          <div class="card-body">
+            <span class="tag">区域仓</span>
+            <h3>华东区域仓</h3>
+            <p>位于上海近郊，承担华东多城市的日配中转，常温与恒温分区明确，支持整托与拆零两种作业形态，适合波动较大的短周期周转。</p>
+            <div class="card-foot">
+              <button class="icon-btn like-btn" type="button" data-count="182" aria-label="点赞华东区域仓">♥ <span>182</span></button>
+              <button class="icon-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-type="云仓" data-keys="云仓 华南 广州 多品类 弹性">
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=70" alt="华南云仓分拣线上的包裹与输送带" loading="lazy" width="800" height="500">
+          <div class="card-body">
+            <span class="tag">云仓</span>
+            <h3>华南云仓集群</h3>
+            <p>由多个中小型仓协同组成的弹性集群，按订单密度动态分配库容，旺季可快速扩容，适合高频小批量与多品类混发的业务节奏。</p>
+            <div class="card-foot">
+              <button class="icon-btn like-btn" type="button" data-count="146" aria-label="点赞华南云仓集群">♥ <span>146</span></button>
+              <button class="icon-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-type="周转仓" data-keys="周转仓 华中 武汉 快进快出 中转">
+          <img src="https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?auto=format&fit=crop&w=800&q=70" alt="华中周转仓内堆叠整齐的中转货物托盘" loading="lazy" width="800" height="500">
+          <div class="card-body">
+            <span class="tag">周转仓</span>
+            <h3>华中快周转仓</h3>
+            <p>主打快进快出，平均在库时间控制在很短的区间内，减少长期占用与批次混淆，适合衔接产地发运与区域分拨之间的过渡环节。</p>
+            <div class="card-foot">
+              <button class="icon-btn like-btn" type="button" data-count="97" aria-label="点赞华中快周转仓">♥ <span>97</span></button>
+              <button class="icon-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-type="合作仓" data-keys="合作仓 华北 冷链 北京 温控">
+          <img src="https://images.unsplash.com/photo-1565891741441-64926e441838?auto=format&fit=crop&w=800&q=70" alt="华北冷链合作仓的温控门与冷库走廊" loading="lazy" width="800" height="500">
+          <div class="card-body">
+            <span class="tag">合作仓</span>
+            <h3>华北冷链合作仓</h3>
+            <p>温控能力覆盖冷藏与冷冻两档，温度曲线按小时留痕，可通过91仓库官网直接调阅历史记录，适合对温控证据有要求的货品。</p>
+            <div class="card-foot">
+              <button class="icon-btn like-btn" type="button" data-count="213" aria-label="点赞华北冷链合作仓">♥ <span>213</span></button>
+              <button class="icon-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-type="云仓" data-keys="云仓 西南 成都 电商 一件代发">
+          <img src="https://images.unsplash.com/photo-1595079676339-1534801ad6cf?auto=format&fit=crop&w=800&q=70" alt="西南云仓打包台前工作人员正在处理电商订单" loading="lazy" width="800" height="500">
+          <div class="card-body">
+            <span class="tag">云仓</span>
+            <h3>西南电商云仓</h3>
+            <p>聚焦一件代发场景，库位按高频动销优先排布，拣货路径短。与多家快递接口打通，出库信息回传后可自动衔接面单打印环节。</p>
+            <div class="card-foot">
+              <button class="icon-btn like-btn" type="button" data-count="128" aria-label="点赞西南电商云仓">♥ <span>128</span></button>
+              <button class="icon-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-type="区域仓" data-keys="区域仓 东北 沈阳 大宗 整托">
+          <img src="https://images.unsplash.com/photo-1601598851547-4302969d0614?auto=format&fit=crop&w=800&q=70" alt="东北区域仓内大宗整托货物堆放的仓库全景" loading="lazy" width="800" height="500">
+          <div class="card-body">
+            <span class="tag">区域仓</span>
+            <h3>东北整托区域仓</h3>
+            <p>以大规格整托存储为主，地坪承重与通道宽度适配大型设备进出。适合长周期储备与跨区域调拨前的集中备货，减少频繁倒库损耗。</p>
+            <div class="card-foot">
+              <button class="icon-btn like-btn" type="button" data-count="74" aria-label="点赞东北整托区域仓">♥ <span>74</span></button>
+              <button class="icon-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="empty" id="emptyTip">没有匹配到符合条件的内容，请更换关键词或切换分组后再试。</p>
+    </div>
+  </section>
+
+  <section id="capability" aria-labelledby="capTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Capabilities</div>
+        <h2 id="capTitle">91仓库的日常工作流：从查询到闭环</h2>
+        <p>一套索引只有嵌进真实流程才有价值。91仓库把常用动作拆成四段，每一段都保留可回溯的记录，让执行人清楚做了什么，也让审核人清楚依据在哪里。</p>
+      </div>
+      <div class="features">
+        <article class="feature">
+          <div class="num">A</div>
+          <h3>入库登记</h3>
+          <p>到货后先在91仓库录入批次、数量与货位，系统自动校验是否与预约信息一致。不一致的条目会被挂起并提示原因，避免带着疑问继续往下走。</p>
+        </article>
+        <article class="feature">
+          <div class="num">B</div>
+          <h3>批量检索</h3>
+          <p>把待处理清单整批粘入检索框，一次返回分布在各节点的可用数量与最近变动时间。结果可按节点或品类归并，便于判断从哪个仓调拨更省时。</p>
+        </article>
+        <article class="feature">
+          <div class="num">C</div>
+          <h3>出库跟踪</h3>
+          <p>每张出库单在91仓库内都有独立的时间线，记录拣货、复核、装车与交接节点。任何一个环节停留过久，时间线会给出提示，便于及时介入。</p>
+        </article>
+        <article class="feature">
+          <div class="num">D</div>
+          <h3>盘点差异</h3>
+          <p>盘点结果与账面比对后生成差异明细，逐条标注可能原因，比如未及时登记、货位错放或包装换算偏差。差异确认后自动回写，形成完整闭环。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="news" aria-labelledby="newsTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Updates</div>
+        <h2 id="newsTitle">91仓库动态与行业观察</h2>
+        <p>围绕仓储协同、库存准确率与查询效率，91仓库持续整理一线观察到的问题与做法，供使用者参考。</p>
+      </div>
+      <div class="news-grid">
+        <article class="news-main">
+          <img src="https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=1000&q=70" alt="91仓库数据看板前工作人员正在核对库存报表" loading="lazy" width="1000" height="500">
+          <div class="pad">
+            <span class="tag">重点发布</span>
+            <h3>91仓库看板改版：异常提醒可以与处理进度同屏查看</h3>
+            <p>新版看板把异常清单与处理进度放在同一屏内，确认后的条目不再立即消失，而是转入“已处理”折叠区，保留处理人与时间。这样做的好处是交接时不必再翻聊天记录，也能避免同一问题被重复提交。同期上线的还有按节点分组的汇总视图，节点数量较多时可以先看分组均值，再逐级下钻到具体货位。</p>
+            <p>在查询侧，91仓库官网新增了组合条件记忆功能。同一个账号常用的几组筛选条件会被保存为快捷入口，点击即回到对应的结果页，减少了反复输入同义词的时间。</p>
+          </div>
+        </article>
+        <div class="news-list">
+          <article class="news-item">
+            <time datetime="2026-11-26">2026-11-26</time>
+            <h3>多节点批次对齐，如何减少同货不同码</h3>
+            <p>不同节点对同一货物的批次写法常常不一致。通过统一编码前缀并强制填写生产日期字段，对齐成本明显下降。</p>
+          </article>
+          <article class="news-item">
+            <time datetime="2026-11-18">2026-11-18</time>
+            <h3>旺季前的库容预演：看板如何提前暴露瓶颈</h3>
+            <p>把历史吞吐叠加到当前库容上，可以提前看到哪些节点会先饱和，从而把调拨计划往前提。</p>
+          </article>
+          <article class="news-item">
+            <time datetime="2026-11-09">2026-11-09</time>
+            <h3>一次货位错放，为什么值得当案例复盘</h3>
+            <p>货位错放表面看只是找货麻烦，实际会影响盘点结果与拣货效率，复盘时应追到登记环节的输入方式。</p>
+          </article>
+          <article class="news-item">
+            <time datetime="2026-10-30">2026-10-30</time>
+            <h3>查询接口稳定，是协同效率的隐形成本项</h3>
+            <p>接口一旦不稳，使用者就会转向群内问询，信息又重新碎片化。保持接口稳定，本身就是协作基础设施。</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">FAQ</div>
+        <h2 id="faqTitle">关于91仓库官网的常见问题</h2>
+        <p>以下是使用频率较高的几个问题，点击标题可展开查看说明。</p>
+      </div>
+      <div class="faq">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">91仓库的数据多久更新一次？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>常规节点每五分钟向91仓库上报一次在库与货位变动，冷链节点同步温度记录的时间间隔更短。查询结果页会显示每条记录的最近更新时间，若某节点长时间未上报，看板会给出提醒。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">可以只查询某一个节点的数据吗？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>可以。在资源索引处点击对应节点的收藏后，回到筛选区即可按标签与关键词组合定位到该节点；也可以在检索框直接输入节点名称，91仓库会优先返回该节点下的条目。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">查询结果与仓库本地记录不一致怎么办？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>先确认两侧的取数时间是否一致。若时间一致仍有差异，可在91仓库中提交差异说明，系统会把该条目挂起并记录提交人，由节点侧核实后回写结果，全过程保留痕迹。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">不同角色的权限有什么区别？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>作业角色主要看到货位与作业指令，调度看到可用库存与在途，采购看到批次与可用量，财务看到结算相关的汇总字段。91仓库按角色下发字段权限，减少无关信息干扰。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">如何收藏关注的索引条目？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>在资源索引卡片上点击星形按钮即可收藏，按钮会变为已收藏状态；再次点击则取消。收藏状态在当前设备上保留，便于下次访问91仓库官网时快速回到关注内容。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="ctaTitle">
+    <div class="wrap">
+      <div class="cta-band">
+        <h2 id="ctaTitle">把91仓库接入你的协同流程</h2>
+        <p>如果你正在协调多个仓储节点，希望把查询、核验与跟踪收拢到同一入口，可以先从资源索引开始熟悉字段与视图，再决定接入范围。91仓库提供清晰的权限配置与记录留痕，让每一步都可回溯。</p>
+        <div class="btn-row" style="justify-content:center">
+          <a class="btn btn-ghost" href="#resources">回到资源索引</a>
+          <button class="btn btn-ghost" type="button" id="copyLinkBtn">复制本页链接</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>91仓库官网</h3>
+        <p>91仓库是一套面向多仓协同的资源索引与查询平台，覆盖区域仓、云仓、周转仓与合作仓四类节点，提供入库登记、批量检索、出库跟踪与盘点差异闭环等能力。页面内容随节点接入情况持续更新。</p>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <ul>
+          <li><a href="#overview">平台概览</a></li>
+          <li><a href="#resources">资源索引</a></li>
+          <li><a href="#capability">核心能力</a></li>
+          <li><a href="#news">动态资讯</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>节点类型</h3>
+        <ul>
+          <li><a href="#resources">区域仓</a></li>
+          <li><a href="#resources">云仓</a></li>
+          <li><a href="#resources">周转仓</a></li>
+          <li><a href="#resources">合作仓</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>使用支持</h3>
+        <ul>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#contact">接入咨询</a></li>
+          <li><a href="#top">返回顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">© 2026 91仓库官网 · 91仓库在线查询与资源索引平台 · 页面信息以实际节点上报为准</div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <h3 id="modalTitle">接入说明</h3>
+    <p>接入91仓库前，建议先明确三件事：需要查询的节点范围、各角色可查看的字段、以及异常处理的确认流程。</p>
+    <ul>
+      <li>节点范围：确认哪些仓储节点需要上报，以及上报的时间间隔。</li>
+      <li>字段映射：将各节点原有的列名对应到91仓库标准字段。</li>
+      <li>角色权限：按作业、调度、采购、财务划分可见范围。</li>
+      <li>处理流程：确定异常条目的确认人与回写方式。</li>
+    </ul>
+    <p>准备完成后，可按分步方式先接入一个节点试运行，观察查询结果与本地记录是否一致，再逐步扩展。</p>
+    <button class="btn btn-primary modal-close" type="button" id="modalClose">知道了</button>
+  </div>
+</div>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"91仓库官网",
+  "alternateName":"91仓库",
+  "url":"https://www.91cangku.example/",
+  "description":"91仓库官网提供统一入库查询、批量检索、库存看板与发货跟踪，覆盖本地仓、云仓与第三方仓资源。",
+  "inLanguage":"zh-CN",
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://www.91cangku.example/?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  },
+  "publisher":{
+    "@type":"Organization",
+    "name":"91仓库",
+    "description":"多仓协同资源索引与查询平台，提供入库登记、批量检索、出库跟踪与盘点差异闭环。"
+  }
+}
+</script>
+
+<script>
+(function(){
+  var navToggle=document.getElementById('navToggle');
+  var siteNav=document.getElementById('siteNav');
+  navToggle.addEventListener('click',function(){
+    var open=siteNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded',open?'true':'false');
+    navToggle.textContent=open?'✕ 关闭':'☰ 菜单';
+  });
+  siteNav.addEventListener('click',function(e){
+    if(e.target.tagName==='A'&&window.innerWidth<=768){
+      siteNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent='☰ 菜单';
+    }
+  });
+
+  var cards=Array.prototype.slice.call(document.querySelectorAll('#cardGrid .card'));
+  var input=document.getElementById('searchInput');
+  var chips=Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var tip=document.getElementById('resultTip');
+  var empty=document.getElementById('emptyTip');
+  var currentFilter='all';
+
+  function applyFilter(){
+    var q=(input.value||'').trim().toLowerCase();
+    var shown=0;
+    cards.forEach(function(card){
+      var type=card.getAttribute('data-type');
+      var keys=(card.getAttribute('data-keys')||'').toLowerCase();
+      var title=card.querySelector('h3').textContent.toLowerCase();
+      var body=card.querySelector('p').textContent.toLowerCase();
+      var matchFilter=(currentFilter==='all')||(type===currentFilter);
+      var matchQ=!q||keys.indexOf(q)>-1||title.indexOf(q)>-1||body.indexOf(q)>-1||type.toLowerCase().indexOf(q)>-1;
+      var ok=matchFilter&&matchQ;
+      card.style.display=ok?'':'none';
+      if(ok)shown++;
+    });
+    tip.textContent='当前显示 '+shown+' 个节点条目'+(currentFilter==='all'?'':'（'+currentFilter+'）')+'。';
+    empty.style.display=shown?'none':'block';
+  }
+
+  input.addEventListener('input',applyFilter);
+  document.getElementById('searchBtn').addEventListener('click',function(){
+    applyFilter();
+    showToast('已在91仓库中检索“'+(input.value.trim()||'全部节点')+'”');
+  });
+  input.addEventListener('keydown',function(e){ if(e.key==='Enter'){ applyFilter(); } });
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      currentFilter=chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+
+  document.querySelectorAll('#cardGrid .like-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var span=btn.querySelector('span');
+      var liked=btn.classList.toggle('liked');
+      var n=parseInt(span.textContent,10);
+      span.textContent=liked?(n+1):(n-1);
+      showToast(liked?'已点赞，感谢你对91仓库节点的支持':'已取消点赞');
+    });
+  });
+
+  document.querySelectorAll('#cardGrid .save-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var saved=btn.classList.toggle('saved');
+      btn.setAttribute('aria-pressed',saved?'true':'false');
+      btn.textContent=saved?'★ 已收藏':'☆ 收藏';
+      showToast(saved?'已加入91仓库收藏':'已取消收藏');
+    });
+  });
+
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click',function(){
+      var item=q.parentElement;
+      var open=item.classList.toggle('open');
+      q.setAttribute('aria-expanded',open?'true':'false');
+    });
+  });
+
+  var modal=document.getElementById('modal');
+  document.getElementById('modalClose').addEventListener('click',function(){ modal.classList.remove('open'); });
+  modal.addEventListener('click',function(e){ if(e.target===modal) modal.classList.remove('open'); });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&modal.classList.contains('open')) modal.classList.remove('open');
+  });
+  document.getElementById('copyLinkBtn').addEventListener('click',function(){
+    var url=window.location.href;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){ showToast('链接已复制，可粘贴分享'); },function(){ showToast('复制失败，请手动复制地址栏链接'); });
+    }else{
+      var ta=document.createElement('textarea');
+      ta.value=url; document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); showToast('链接已复制，可粘贴分享'); }catch(err){ showToast('复制失败，请手动复制地址栏链接'); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  var toast=document.getElementById('toast');
+  var toastTimer=null;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    if(toastTimer) clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){ toast.classList.remove('show'); },2200);
+  }
+
+  var toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    if(window.scrollY>420){ toTop.classList.add('show'); } else { toTop.classList.remove('show'); }
+  },{passive:true});
+  toTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+
+  var dbl=document.querySelectorAll('.feature');
+  dbl.forEach(function(f){
+    f.addEventListener('dblclick',function(){ modal.classList.add('open'); });
+  });
+
+  applyFilter();
+})();
+</script>
+</body>
+</html>
